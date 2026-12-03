@@ -1,12 +1,30 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: #f7f9fc;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
 .banner {
   background: linear-gradient(to right, #0a50a1, #08d195);
-  height: 80px;
-  min-width: 0px;
-  margin: 0px;
-  padding: 0px;
+  min-height: 80px;
+  height: auto;
+  width: 100%;
+  margin: 0;
+  padding: 10px 20px;
   color: white;
-  font-size: 40px;
+  font-size: clamp(1.2rem, 2.5vw, 2.5rem);
   text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 16px;
   position: -webkit-sticky;
   /* For Safari support */
   position: sticky;
@@ -14,30 +32,46 @@
   z-index: 1000;
 }
 
+.banner img {
+  max-width: 100%;
+  height: auto;
+  flex-shrink: 0;
+}
+
 .banner2 {
   background: linear-gradient(to right, #0a50a1, #08d195);
-  height: 80px;
-  min-width: 0px;
-  margin: 0px;
-  padding: 0px;
+  min-height: 64px;
+  height: auto;
+  width: 100%;
+  margin: 0;
+  padding: 12px 20px;
   color: white;
-  font-size: 40px;
+  font-size: 1rem;
   text-align: left;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
 }
 
 .bannerbutton {
   background: transparent;
-  border: transparent;
+  border: 2px solid transparent;
   color: white;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  cursor: pointer;
   font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .bannerbutton:hover {
   background-color: white;
   color: #0a50a1;
-  transform: scale(1.10);
+  transform: scale(1.08);
   border-radius: 5px;
-  border: 5px solid transparent;
+  border: 2px solid transparent;
 }
 
 .flexbox {
@@ -45,12 +79,17 @@
   /* Activates Flexbox */
   flex-direction: row;
   /* Aligns items side-by-side (default) */
+  flex-wrap: wrap;
   justify-content: center;
   /* Centers items horizontally */
   align-items: center;
   /* Centers items vertically */
-  gap: 15px;
+  gap: 20px;
   /* Adds spacing between the items */
+  max-width: 1280px;
+  width: 100%;
+  margin: 16px auto;
+  padding: 0 16px;
 }
 
 .flex-item1 {
@@ -58,33 +97,48 @@
   color: black;
   padding: 20px;
   text-align: center;
-  width: 100%;
-  word-spacing: 10px;
-  line-height: 25px;
-  justify-content: center;
+  flex: 1 1 320px;
+  min-width: 0;
+  word-spacing: 4px;
+  line-height: 1.6;
+  border-radius: 8px;
+}
+
+.flex-item1 img {
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
 }
 
 .flex-item2 {
-  border: 5px;
+  border: 5px solid transparent;
   background-image: linear-gradient(#ffffff, #ffffff) padding-box,
     linear-gradient(to right, #0a50a1, #08d195) border-box;
-  border-radius: 5px;
+  border-radius: 8px;
   color: black;
-  padding: 30px;
+  padding: 24px;
   text-align: center;
-  width: 100%;
-  word-spacing: 10px;
-  line-height: 25px;
-  justify-content: safe;
+  flex: 1 1 340px;
+  min-width: 0;
+  word-spacing: 4px;
+  line-height: 1.6;
+  transition: transform 0.25s ease, color 0.25s ease, background-image 0.25s ease;
+}
+
+.flex-item2 ul {
+  text-align: left;
+  display: inline-block;
+  padding-left: 20px;
+  margin: 8px 0 0;
 }
 
 /* this code for testing purposes only:  */
 .testflex-item2 {
-  width: 420px;
-  height: 260px;
+  max-width: 420px;
+  width: 100%;
+  min-height: 260px;
   border-radius: 24px;
   border: 6px solid transparent;
-  padding: 3px;
   background-image: linear-gradient(to right, #0a50a1, #08d195) 1;
   padding: 20px;
   background: #ffffff;
@@ -92,40 +146,52 @@
 
 /* testing ends here-- */
 .flex-item2:hover {
-  border: 5px transparent;
+  border: 5px solid transparent;
   border-radius: 15px;
   background-image: linear-gradient(to right, #0a50a1, #08d195);
   color: white;
-  transform: scale(1.08);
+  transform: scale(1.03);
 }
 
 .non-flex1 {
-  border: 5px transparent;
+  border: 5px solid transparent;
   border-radius: 15px;
   background-color: white;
   color: black;
-  padding: 30px;
+  padding: 24px;
   text-align: center;
-  width: 100%;
-  word-spacing: 10px;
-  line-height: 25px;
-  justify-content: center;
+  max-width: 1248px;
+  width: calc(100% - 32px);
+  margin: 16px auto;
+  word-spacing: 4px;
+  line-height: 1.6;
+  transition: transform 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+}
+
+.non-flex1 ul {
+  text-align: left;
+  display: inline-block;
+  padding-left: 20px;
+  margin: 8px 0 0;
 }
 
 .non-flex1:hover {
-  border: 5px transparent;
+  border: 5px solid transparent;
   border-radius: 15px;
   background-image: linear-gradient(to right, #0a50a1, #08d195);
   color: white;
-  transform: scale(1.05);
+  transform: scale(1.02);
 }
 
 .nonflex-heading1 {
   color: #0a50a1;
   font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-  letter-spacing: 3px;
-  word-spacing: 10px;
+  font-size: clamp(1.35rem, 2.8vw, 2.25rem);
+  letter-spacing: 2px;
+  word-spacing: 6px;
   text-align: center;
+  padding: 0 16px;
+  margin: 28px 0 12px;
 }
 
 .parent-card {
@@ -137,11 +203,13 @@
   /* Allows cards to wrap to the next line if the screen is too narrow */
   justify-content: center;
   /* Centers cards horizontally in the row */
+  align-items: center;
   gap: 20px;
   /* Creates clean spacing between the cards */
-  padding: 20px;
+  padding: 20px 16px;
+  max-width: 1280px;
   width: 100%;
-  box-sizing: border-box;
+  margin: 0 auto;
 }
 
 .card {
@@ -150,63 +218,80 @@
   border-radius: 8px;
   padding: 20px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  transition: transform 0.25s ease, background-image 0.25s ease;
+}
 
+.card img {
+  max-width: 100%;
+  height: auto;
 }
 
 .card:hover {
   background-image: linear-gradient(to right, #0a50a1, #08d195);
-  transform: scale(1.25)
+  transform: scale(1.1);
 }
 
 .flex-item3 {
   background-color: white;
   color: black;
-  padding: 30px;
+  padding: 24px;
   text-align: center;
-  width: 100%;
-  word-spacing: 10px;
-  line-height: 25px;
-  justify-content: center;
+  flex: 1 1 300px;
+  min-width: 0;
+  word-spacing: 4px;
+  line-height: 1.6;
+  font-size: clamp(1rem, 1.8vw, 1.35rem);
+  font-weight: 600;
+  border-radius: 8px;
+  transition: transform 0.25s ease, color 0.25s ease, background-image 0.25s ease;
 }
 
 .flex-item3:hover {
   border-radius: 10px;
   background-image: linear-gradient(to right, #f53636, #fc9b4c);
   color: #0a50a1;
-  transform: scale(1.25);
+  transform: scale(1.06);
 }
 
 .centered-image {
   display: block;
-  margin-left: auto;
-  margin-right: auto;
-  max-width: 100%;
-  /* Keeps it responsive */
+  margin: 20px auto;
+  max-width: 92%;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  transition: transform 0.25s ease;
 }
 
 .centered-image:hover {
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
-  max-width: 100%;
-  /* Keeps it responsive */
-  transform: scale(1.15);
+  transform: scale(1.04);
 }
 
 .card2 {
   background-color: #ffffff;
-  border: 1px solid #ffffff;
+  border: 1px solid #e5e7eb;
   border-radius: 8px;
   padding: 20px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  width: 300px;
-  height: 200px;
+  flex: 1 1 280px;
+  max-width: 380px;
+  min-height: 200px;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  transition: transform 0.25s ease, color 0.25s ease, background-image 0.25s ease;
 }
 
 .card2:hover {
   background-image: linear-gradient(to right, #0a50a1, #08d195);
-  transform: scale(1.25);
+  transform: scale(1.06);
   color: white;
 }
 
@@ -214,6 +299,79 @@
   background-color: #d4d4d4;
   border: 1px solid #d4d4d4;
   border-radius: 8px;
-  padding: 20px;
+  padding: 14px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  max-width: 100%;
+}
+
+.cardachivements img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Tablets & smaller laptops (<= 992px) */
+@media (max-width: 992px) {
+  .flexbox {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .flex-item1,
+  .flex-item2,
+  .flex-item3 {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .card2 {
+    max-width: 520px;
+    width: 100%;
+  }
+}
+
+/* Mobile phones (<= 600px) */
+@media (max-width: 600px) {
+  .banner {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .banner img {
+    width: 52px;
+    height: 52px;
+  }
+
+  .banner2 {
+    padding: 10px 12px;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .bannerbutton {
+    font-size: 0.85rem;
+    padding: 6px 10px;
+  }
+
+  .flex-item1,
+  .flex-item2,
+  .flex-item3,
+  .non-flex1 {
+    padding: 16px;
+    word-spacing: normal;
+  }
+
+  .card {
+    padding: 14px;
+    width: calc(50% - 10px);
+    min-width: 130px;
+  }
+
+  .card:hover,
+  .flex-item2:hover,
+  .flex-item3:hover,
+  .card2:hover,
+  .non-flex1:hover,
+  .centered-image:hover {
+    transform: none;
+  }
 }
